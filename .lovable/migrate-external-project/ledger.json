@@ -1,0 +1,103 @@
+{
+  "source": "https://github.com/elonmuskite-sudo/business-discovery-hub.git",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "TanStack Start public website and applicant pages",
+      "outcome": "migrate public pages, applicant and payout flows",
+      "status": "pending",
+      "next_action": "Recreate the source routes and authorized applicant flows in the scaffold."
+    },
+    {
+      "capability": "schema",
+      "source": "Supabase migrations: applications and payout_details",
+      "outcome": "migrate application and payout schema to Lovable Cloud",
+      "status": "pending",
+      "next_action": "Enable Lovable Cloud, then implement the tables, access policies, and private document bucket."
+    },
+    {
+      "capability": "records",
+      "source": "No record export in repository",
+      "outcome": "pending; no existing rows imported",
+      "status": "pending",
+      "next_action": "Request sanitized CSV/JSON exports after preview if records exist."
+    },
+    {
+      "capability": "auth identities",
+      "source": "Lovable Auth integration in source code",
+      "outcome": "use Lovable Auth in this project; existing user identities are not confirmed or exported",
+      "status": "pending",
+      "next_action": "After preview, request user identity/profile export if existing applicants need access."
+    },
+    {
+      "capability": "authorization",
+      "source": "User-scoped RLS; payout insert/update gated by approved application",
+      "outcome": "preserve user-only access boundaries; sensitive payout flow is held pending confirmation",
+      "status": "pending",
+      "next_action": "Review and implement access policies with the Lovable Cloud schema."
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Private id-documents storage bucket referenced by migration",
+      "outcome": "no file export or bytes supplied",
+      "status": "pending",
+      "next_action": "Request a safe storage export after preview if existing applicant documents exist."
+    },
+    {
+      "capability": "external providers",
+      "source": "Supabase client used for data and private file storage; no other providers detected",
+      "outcome": "replace app-owned database and storage with Lovable Cloud",
+      "status": "pending",
+      "next_action": "Enable Lovable Cloud after web app scaffold; confirm the storage bucket and policies if data collection is approved."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "No non-auth public API endpoint identified",
+      "outcome": "no extra endpoint migration identified",
+      "status": "pending",
+      "next_action": "Verify routes during migration."
+    },
+    {
+      "capability": "callbacks",
+      "source": "Lovable Auth callback route at /api/auth/$",
+      "outcome": "recreate for this project's Lovable Auth setup",
+      "status": "pending",
+      "next_action": "Verify sign-in callback after scaffold."
+    },
+    {
+      "capability": "webhooks",
+      "source": "No webhook implementation detected",
+      "outcome": "none identified",
+      "status": "pending",
+      "next_action": "No action unless further inspection finds one."
+    },
+    {
+      "capability": "schedules",
+      "source": "No scheduled task implementation detected",
+      "outcome": "none identified",
+      "status": "pending",
+      "next_action": "No action unless further inspection finds one."
+    },
+    {
+      "capability": "secrets",
+      "source": "Repository inspection reported no required environment variable names; .env excluded from inspection",
+      "outcome": "no values copied; no user-owned third-party keys identified",
+      "status": "pending",
+      "next_action": "Re-check variable references before live verification."
+    },
+    {
+      "capability": "cutover",
+      "source": "No source domain or production handoff details supplied",
+      "outcome": "not attempted",
+      "status": "pending",
+      "next_action": "Confirm any production domain and cutover expectations before launch."
+    },
+    {
+      "capability": "verification",
+      "source": "Not yet migrated",
+      "outcome": "pending",
+      "status": "pending",
+      "next_action": "Verify build, public routes, safe user flows, and Cloud-backed behavior after implementation."
+    }
+  ]
+}
