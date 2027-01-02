@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798890910263,
+      "tag": "0000_create_grant_applications_and_payout_details",
+      "breakpoints": true
+    }
+  ]
 }

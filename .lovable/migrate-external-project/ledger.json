@@ -6,14 +6,14 @@
       "source": "TanStack Start public website and applicant pages",
       "outcome": "recreate public pages, applicant forms, and payout flows in the target app",
       "status": "migrate",
-      "next_action": "Recreate and verify the source routes and secure applicant flows."
+      "next_action": "Recreate the source routes and verify public content, sign-in, application submission, and payout collection."
     },
     {
       "capability": "schema",
       "source": "Supabase migrations: applications and payout_details",
-      "outcome": "migrate application and payout schema, access policies, and private ID-document storage to Lovable Cloud",
+      "outcome": "migrate applications, payout details, ownership and approval policies, and private ID-document storage to Lovable Cloud; no profile table is required",
       "status": "migrate",
-      "next_action": "Apply the tables and access policies, create the private document bucket, and verify access boundaries."
+      "next_action": "Apply the tables and access policies, create the private document bucket, then verify the access boundaries."
     },
     {
       "capability": "records",
@@ -25,16 +25,16 @@
     {
       "capability": "auth identities",
       "source": "Lovable Auth integration in source code",
-      "outcome": "migrate sign-in to Lovable Cloud; existing user identities are not exported",
+      "outcome": "replace source sign-in with target Cloud Auth; no identity export was supplied, and existing users cannot access old accounts until a verified identity export is provided",
       "status": "pending",
-      "next_action": "After preview, request a user identity export with original user IDs and verified email addresses if existing applicants need access."
+      "next_action": "After preview, request an identity export with original user IDs and verified email addresses if existing applicants need access; keep account linking pending until verified."
     },
     {
       "capability": "authorization",
       "source": "User-scoped RLS; payout insert/update gated by approved application",
-      "outcome": "preserve user-only access boundaries and approval-gated payout collection; owner authorization confirmed",
+      "outcome": "preserve user-only access boundaries and approval-gated payout collection; owner authorization confirmed; applicant details remain on applications without a separate profile",
       "status": "migrate",
-      "next_action": "Implement and verify user-scoped policies and approval-gated payout access."
+      "next_action": "Implement and verify user-scoped policies, approved-applicant payout access, and private document access."
     },
     {
       "capability": "uploaded file bytes",
@@ -53,16 +53,16 @@
     {
       "capability": "public endpoints",
       "source": "Only the Lovable Auth callback route at /api/auth/$ was found",
-      "outcome": "replace the source authentication callback with the target Cloud sign-in flow; no other public API found",
+      "outcome": "replace the source authentication callback with target Cloud Auth; no other public API was found",
       "status": "migrate",
-      "next_action": "Verify the target sign-in callback and confirm no other external endpoint is required."
+      "next_action": "Verify email confirmation and password recovery return safely to a public page; confirm no external endpoint is required."
     },
     {
       "capability": "callbacks",
       "source": "Lovable Auth callback route at /api/auth/$",
-      "outcome": "replace with the target Lovable Cloud sign-in callback",
+      "outcome": "replace with target Cloud Auth email-confirmation and recovery redirects",
       "status": "migrate",
-      "next_action": "Exercise the sign-in callback after implementing the target account flow."
+      "next_action": "Exercise sign-up confirmation and password recovery after implementing the target account flow."
     },
     {
       "capability": "webhooks",
@@ -94,10 +94,10 @@
     },
     {
       "capability": "verification",
-      "source": "Not yet migrated",
+      "source": "Public routes, sign-in, application, payout, and storage paths identified in the source",
       "outcome": "pending",
       "status": "pending",
-      "next_action": "Verify build, public routes, safe user flows, and Cloud-backed behavior after implementation."
+      "next_action": "Verify the build, public routes, email sign-in, user-owned application writes, approval gating, and private document access after implementation."
     }
   ]
 }
